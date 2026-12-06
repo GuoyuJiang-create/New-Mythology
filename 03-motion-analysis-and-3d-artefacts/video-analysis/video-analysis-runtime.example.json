@@ -1,0 +1,7 @@
+{
+  "python": "python",
+  "posePython": "python",
+  "posePackages": "",
+  "ffmpeg": "ffmpeg",
+  "checkpoints": "../../01-notebooks-role-assignment-and-dog-video-analysis/dog-video-analysis/workshop2_data/checkpoints"
+}

@@ -1,0 +1,216 @@
+.tenth-stage {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden auto;
+  color: #efefeb;
+  background: #050505;
+  outline: none;
+}
+
+.video-analysis-layout {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(230px, 28%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 7vw, 125px);
+  padding: clamp(18px, 4vh, 60px) clamp(22px, 4.6vw, 100px) 62px;
+}
+
+.video-analysis-film {
+  height: max(445px, calc(100dvh - clamp(18px, 4vh, 60px) - 62px));
+  display: grid;
+  grid-template-rows: minmax(120px, 29fr) minmax(0, 66fr);
+  gap: clamp(18px, 5.1vh, 66px);
+}
+
+.video-analysis-monitor,
+.video-analysis-part {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: #080808;
+  border: 1px solid #777671;
+}
+
+.video-analysis-monitor {
+  justify-items: center;
+  isolation: isolate;
+}
+
+.video-analysis-monitor canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: -1;
+}
+
+.video-analysis-status {
+  max-width: 24ch;
+  margin: 16px;
+  text-align: center;
+  font: 13px/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.video-analysis-demo {
+  border: 1px solid #777671;
+  padding: 6px 11px;
+  margin-bottom: 14px;
+  background: #111;
+  color: inherit;
+  cursor: pointer;
+}
+
+.video-analysis-parts {
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 2.25vh, 28px);
+}
+
+.video-analysis-part-row {
+  position: relative;
+  display: grid;
+  min-height: 0;
+}
+
+.video-analysis-part {
+  border-color: #4c4b48;
+}
+
+.video-analysis-part canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  transform: scale(1.1);
+}
+
+.video-analysis-part-dot {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 2px);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.video-analysis-part-dot::before {
+  content: '';
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #a7a69f;
+  border-radius: 50%;
+  background: #e0ded5;
+  box-shadow: inset 0 0 0 1px #191916;
+}
+
+.video-analysis-part-dot:hover::before,
+.video-analysis-part-dot:focus-visible::before,
+.video-analysis-part-dot[aria-pressed="true"]::before { background: #fff; }
+
+.video-analysis-part-dot:focus-visible {
+  outline: 1px solid #c5c3ba;
+  outline-offset: -4px;
+}
+
+.video-analysis-space {
+  position: relative;
+  height: min(84dvh, 960px);
+}
+
+.video-analysis-view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+}
+
+.head-growth-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.head-growth-status {
+  position: absolute;
+  bottom: 4%;
+  inset-inline: 0;
+  margin: 0;
+  color: #c7c3bb;
+  text-align: center;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.video-analysis-space svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.video-analysis-space svg.is-rotating { cursor: grabbing; }
+.video-analysis-space svg:focus-visible { outline: 1px solid #8f8f88; outline-offset: -3px; }
+.video-analysis-space path {
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.video-analysis-cube-far { opacity: .055; }
+.video-analysis-cube-near { opacity: .105; }
+.video-analysis-cube-rear { opacity: .19; }
+.video-analysis-cube-face { opacity: .52; }
+.video-analysis-space .video-analysis-cube-outline { stroke-width: 1.2; opacity: .94; }
+
+.crown-studio {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  inset-inline-end: clamp(18px, 4vw, 72px);
+  inset-block-start: clamp(18px, 5vh, 72px);
+  text-align: right;
+  color: #e4ebdf;
+}
+body[data-page="twelfth"] .crown-studio { display: block; }
+.crown-studio p { margin: 0 0 12px; font: 15px/1.4 Georgia, "Songti SC", SimSun, serif; }
+.crown-studio-replay {
+  padding: 3px 0 5px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: #a3aaa0;
+  cursor: pointer;
+}
+.crown-studio-replay:hover { color: #fff; border-color: #aabca7; }
+.crown-studio-status { display: block; margin-top: 10px; color: #acb7a8; }
+.crown-studio-status[hidden] { display: none; }
+body[data-page="twelfth"] .video-analysis-space svg { opacity: .22; }
+
+@media (min-width: 661px) and (min-height: 545px) {
+  .tenth-stage { overflow: hidden; }
+}
+
+@media (max-width: 660px) {
+  .video-analysis-layout { grid-template-columns: 1fr; gap: 28px; }
+  .video-analysis-film { height: max(470px, 72dvh); }
+  .video-analysis-space { height: min(65dvh, 100vw); }
+}

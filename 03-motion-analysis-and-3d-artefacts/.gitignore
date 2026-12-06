@@ -1,0 +1,6 @@
+__pycache__/
+.venv*/
+.env*
+video-uploads/
+video-analysis/generated-results/
+video-analysis/video-analysis-runtime.json
